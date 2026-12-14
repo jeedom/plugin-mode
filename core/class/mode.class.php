@@ -223,14 +223,6 @@ class mode extends eqLogic {
 				} else {
 					$cmd->setDisplay('icon', '');
 				}
-				$parameters = $cmd->getDisplay('parameters');
-                if (!is_array($parameters)) {
-                    $parameters = array();
-                }
-				if (!isset($parameters['active_color']))   $parameters['active_color'] = 'var(--bt-success-color)';
-              	if (!isset($parameters['inactive_color'])) $parameters['inactive_color'] = 'var(--al-danger-color)';
-              	if (!isset($parameters['current_color']))  $parameters['current_color'] = $parameters['inactive_color'];
-                $cmd->setDisplay('parameters', $parameters);
 				$cmd->save();
 			}
 		}
@@ -240,26 +232,7 @@ class mode extends eqLogic {
 				$cmd->remove();
 			}
 		}
-
-		$this->refreshModeColors();
 	}
-
-    public function refreshModeColors() {
-        $currentMode = $this->getCmd(null, 'currentMode');
-        if (!is_object($currentMode)) return;
-
-        $value = $currentMode->execCmd();
-
-        foreach ($this->getCmd() as $cmd) {
-            if ($cmd->getType() != 'action') continue;
-            if (in_array($cmd->getLogicalId(), ['returnPreviousMode','lock','unlock','nextMode','replay'])) continue;
-
-            $arr = $cmd->getDisplay('parameters');
-            $arr['current_color'] = ($cmd->getLogicalId() == $value) ? $arr['active_color'] : $arr['inactive_color'];
-            $cmd->setDisplay('parameters', $arr);
-            $cmd->save();
-        }
-    }
 
 	public function doAction($_mode, $_type, $_previousMode = '') {
 		if (!is_array($this->getConfiguration('modes'))) {
@@ -343,6 +316,31 @@ class modeCmd extends cmd {
 
 	public function dontRemoveCmd() {
 		return true;
+	}
+
+	/**
+	 * Paramètres de widget des boutons de mode, calculés à l'affichage :
+	 * #active_color# et #inactive_color# (surchargeables dans les paramètres optionnels du widget)
+	 * et #current_color#, qui vaut l'une ou l'autre selon que le bouton correspond au mode courant.
+	 */
+	public function toHtml($_version = 'dashboard', $_options = '') {
+		$html = parent::toHtml($_version, $_options);
+		if ($this->getType() != 'action' || in_array($this->getLogicalId(), array('returnPreviousMode', 'lock', 'unlock', 'nextMode', 'replay')) || strpos($html, '_color#') === false) {
+			return $html;
+		}
+		$parameters = $this->getDisplay('parameters');
+		if (!is_array($parameters)) {
+			$parameters = array();
+		}
+		$activeColor = (isset($parameters['active_color']) && $parameters['active_color'] !== '') ? $parameters['active_color'] : 'var(--bt-success-color)';
+		$inactiveColor = (isset($parameters['inactive_color']) && $parameters['inactive_color'] !== '') ? $parameters['inactive_color'] : 'var(--al-danger-color)';
+		$currentMode = $this->getEqLogic()->getCmd(null, 'currentMode');
+		$isCurrent = (is_object($currentMode) && $currentMode->execCmd() == $this->getLogicalId());
+		return str_replace(
+			array('#active_color#', '#inactive_color#', '#current_color#'),
+			array($activeColor, $inactiveColor, $isCurrent ? $activeColor : $inactiveColor),
+			$html
+		);
 	}
 
 	public function formatValueWidget($_mode) {
@@ -435,6 +433,8 @@ class modeCmd extends cmd {
 		$newMode = $this->getLogicalId();
 		$currentMode->event($newMode);
 		if ($mode != $newMode) {
+			// Les boutons de mode affichent #current_color# : réafficher le widget (sans écriture en base)
+			$eqLogic->refreshWidget();
 			$eqLogic->setCache('previousMode', $mode);
 			$previousMode = $eqLogic->getCmd(null, 'previousMode');
 			if (is_object($previousMode)) {
@@ -443,7 +443,6 @@ class modeCmd extends cmd {
 			$eqLogic->doAction($mode, 'outAction', $newMode);
 		}
 		$eqLogic->doAction($newMode, 'inAction', $mode);
-		$eqLogic->refreshModeColors();
 		return;
 	}
 }
