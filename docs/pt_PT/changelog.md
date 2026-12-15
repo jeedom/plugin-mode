@@ -2,11 +2,15 @@
 
 >**IMPORTANTE**
 >
->Relembramos que, se não houver informação sobre a atualização, significa que se trata apenas de atualização de documentação, tradução ou texto.
+>Lembre-se de que, se não houver informações sobre a atualização, isso significa que se trata apenas de uma atualização da documentação, da tradução ou do texto.
+
+# 14/12/2026
+
+- Botões de modo: parâmetros do widget #active_color#, #inactive_color# e #current_color# (cor do botão consoante corresponda ao modo atual)
 
 # 26/08/2024
 
-- Suporte para imagens de equipamentos personalizados (Jeedom 4.5)
+- Suporte a imagens personalizadas de equipamentos (Jeedom 4.5)
 - Possibilidade de ter ou não os comandos next, previous e replay
 
 # 15/01/2024
@@ -16,12 +20,12 @@
 # 11/01/2024
 
 - Reescrevendo em javascript puro
-- Versão mínima do núcleo do Jeedom necessária : 4.4
+- Versão mínima necessária do núcleo Jeedom: 4.4
 
-# 01/03/2024
+# 03/01/2024
 
 - Preparando-se para Jeedom 4.4
-- Adicionado um comando para reproduzir ações do modo atual *(requer salvar novamente o equipamento)*
+- Adicionada uma função para repetir as ações do modo atual *(é necessário guardar novamente a configuração do equipamento)*
 - Transição para estável
 
 # 26/04/2022
@@ -58,14 +62,14 @@
 
 - Corrigido um bug no aplicativo móvel e no plug-in Homebridge
 
-# 06/06/2019
+# 06/12/2019
 
-- Removida a opção de duplicar um modo *(muitos bugs)*
+- Eliminação da opção para duplicar um modo *(demasiados erros)*
 - Correção de um erro no cálculo de ordens órfãs
 - Acréscimo de um comando informando o modo anterior
 - Corrigido o erro nos modelos de widget V4 com vários estados
 
-# 05/08/2018
+# 08/05/2018
 
 - Adicionar opção para duplicar um modo
 
@@ -73,11 +77,11 @@
 
 - Corrigido um bug se os modos contiverem um caractere especial
 
-# 04/03/2018
+# 03/04/2018
 
 - Correções de bugs
 
-# 02/12/2017
+# 12/02/2017
 
 - Correção de um erro na seleção da condição de ação no modo
 - Correção de bug ao renomear modos
