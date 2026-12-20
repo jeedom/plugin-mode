@@ -4,6 +4,9 @@
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+
+- Boutons de mode : paramètres de widget #active_color#, #inactive_color# et #current_color# (couleur du bouton selon qu'il correspond au mode courant)
+
 # 26/08/2024
 
 - Support des images d'équipement personnalisées (Jeedom 4.5)

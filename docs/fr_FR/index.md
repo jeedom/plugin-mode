@@ -33,7 +33,7 @@ En dessous, vous retrouvez la liste des modes existants :
 
 ![Modes](../images/mode_screenshot1.png)
 
-Cliquez sur la ligne d'un mode pour déployer sa configuration et accéder à la gestion des actions d'entrée/sortie. L'exécution de ces actions peut être conditionnée par le mode duquel on arrive *(mode précédent)* pour les actions d'entrée ou par le mode sur lequel on se rend *(mode suivant)* pour les actions de sortie (voir [les exemples](#Exemples)).
+Cliquez sur la ligne d'un mode pour déployer sa configuration et accéder à la gestion des actions d'entrée/sortie. L'exécution de ces actions peut être conditionnée par le mode duquel on arrive *(mode précédent)* pour les actions d'entrée ou par le mode sur lequel on se rend *(mode suivant)* pour les actions de sortie (voir [les exemples](#exemples)).
 
 >**INFORMATION**
 >
@@ -52,6 +52,16 @@ La liste des commandes est consultable en cliquant sur le bouton **Configuration
 - **Mode précédent** : Mode précédent *(commande non visible par défaut)*.
 - **Retour mode précédent** : Permet de revenir au mode précédemment actif.
 - **Aller au mode suivant** : Permet d'aller au mode suivant dans la liste.
+
+# Couleur des boutons de mode
+
+Chaque mode crée une commande action du même nom. Dans un widget personnalisé, ces commandes disposent de 3 paramètres :
+
+- **#active_color#** : couleur du mode courant (par défaut `var(--bt-success-color)`) ;
+- **#inactive_color#** : couleur des autres modes (par défaut `var(--al-danger-color)`) ;
+- **#current_color#** : vaut #active_color# si le bouton correspond au mode courant, #inactive_color# sinon.
+
+Les couleurs par défaut peuvent être remplacées dans la configuration avancée de la commande, onglet **Affichage**, section **Paramètres optionnels widget** (`active_color` et `inactive_color`). Le widget est réaffiché à chaque changement de mode.
 
 # Exemples
 
